@@ -1,0 +1,1 @@
+index=* sourcetype="wineventlog:Security" EventCode=4625 earliest=-5m  | table Account_Name, host, _time,Status,Sub_Status,Caller_Process_Name | stats count by Account_Name | where count >=5
