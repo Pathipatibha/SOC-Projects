@@ -1,0 +1,31 @@
+<dashboard version="1.1" theme="dark">
+  <label>SOC Monitoring Dashboard</label>
+  <row>
+    <panel>
+      <chart>
+        <title>Alerts by Rule - Last 24 Hours</title>
+        <search>
+          <query>index=_audit action=alert_fired | stats count by ss_name | rename ss_name as Rule, count as Alerts</query>
+          <earliest>-24h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <table>
+        <title>Recent Alerts - Last 24 Hours</title>
+        <search>
+          <query>index=_audit action=alert_fired | sort -_time | eval Time=strftime(_time, "%d-%m-%Y %H:%M:%S") | table Time, ss_name, user | rename ss_name as Rule, user as User</query>
+          <earliest>-24h</earliest>
+          <latest>now</latest>
+        </search>
+        <option name="count">10</option>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+</dashboard>
