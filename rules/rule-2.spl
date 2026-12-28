@@ -1,0 +1,1 @@
+index=* sourcetype="wineventlog:Security" EventCode=4624 Logon_Type=10 earliest=-5m | table Account_Name, host, _time,Workstation_Name,Process_Name
