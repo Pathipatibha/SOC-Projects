@@ -1,0 +1,1 @@
+index=* sourcetype="wineventlog:Security" EventCode=4732 earliest=-5m | table _time, host,Account_Name,Group_Name
